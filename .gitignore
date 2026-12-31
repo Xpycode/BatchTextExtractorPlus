@@ -1,0 +1,53 @@
+# macOS / Xcode
+.DS_Store
+*.swp
+*.swo
+
+# Xcode user data and build artifacts
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Xcodegen-generated (regenerated from project.yml)
+BatchTextExtractorPlus.xcodeproj/
+BatchTextExtractorPlus/Info.plist
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Apple credentials / signing
+*.cer
+*.p12
+*.mobileprovision
+*.provisionprofile
+ExportOptions.plist
+
+# Apple developer credentials are never in repos
+apple-developer.md
+*.p8
+*.key
+*.pem
+*.local.xcconfig
+/project.local.yml
+
+# Local development notes, signing overrides and private recovery files
+/.local-backups/
+/docs/
+/AGENTS.md
+/CLAUDE.md
+/.agents/
+/.claude/
+/.codex/
+/private/
+.env
+.env.*

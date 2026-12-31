@@ -1,0 +1,2 @@
+// The optional override stays on the developer's machine.
+#include? "Signing.local.xcconfig"

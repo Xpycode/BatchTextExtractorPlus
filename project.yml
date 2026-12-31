@@ -1,0 +1,62 @@
+name: BatchTextExtractorPlus
+
+configFiles:
+  Debug: Signing.xcconfig
+  Release: Signing.xcconfig
+
+options:
+  bundleIdPrefix: com.lucesumbrarum
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: "0.1.0"
+    ARCHS: "$(ARCHS_STANDARD)"
+    ONLY_ACTIVE_ARCH: NO
+
+packages:
+  BatchTextExtractorPlusPackage:
+    path: BatchTextExtractorPlusPackage
+
+targets:
+  BatchTextExtractorPlus:
+    type: application
+    platform: macOS
+    sources:
+      - path: BatchTextExtractorPlus
+        excludes:
+          - "Info.plist"
+    dependencies:
+      - package: BatchTextExtractorPlusPackage
+        product: BatchTextExtractorPlusFeature
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lucesumbrarum.BatchTextExtractorPlus
+        PRODUCT_NAME: BatchTextExtractorPlus
+        CODE_SIGN_ENTITLEMENTS: BatchTextExtractorPlus/BatchTextExtractorPlus.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: BatchTextExtractorPlus/Info.plist
+      properties:
+        CFBundleName: $(PRODUCT_NAME)
+        CFBundleDisplayName: BatchTextExtractorPlus
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
+        CFBundlePackageType: APPL
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSApplicationCategoryType: public.app-category.utilities
+        NSHumanReadableCopyright: "Copyright © 2026 Luces Umbrarum. All rights reserved."
+        UIDesignRequiresCompatibility: true
+        NSMainStoryboardFile: ""
+        NSPrincipalClass: NSApplication
+        NSHighResolutionCapable: true
